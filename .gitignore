@@ -1,0 +1,30 @@
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+*.pyc
+
+data/raw/*
+data/processed/*
+data/gold/*
+
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/gold/.gitkeep
+
+data/bronze/*
+!data/bronze/.gitkeep
+
+.ipynb_checkpoints/
+
+data/silver/*
+!data/silver/.gitkeep
+
+# Python virtual environments
+.venv/
+.venv-*/
+
+# Generated Plotly reports
+reports/*.html
