@@ -1,2 +1,2 @@
-frontend/**/*.ts linguist-language=TypeScript
-frontend/**/*.tsx linguist-language=TypeScript
+frontend/**/*.ts linguist-language=TypeScript linguist-detectable
+frontend/**/*.tsx linguist-language=TypeScript linguist-detectable
