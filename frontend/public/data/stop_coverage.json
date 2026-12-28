@@ -1,0 +1,653 @@
+{
+  "metadata": {
+    "title": "Stop Coverage Analytics",
+    "description": "Scheduled service coverage across ordinary public transport stops.",
+    "total_ordinary_stops": 17010,
+    "charts": [
+      "top_scheduled_visits",
+      "top_route_coverage",
+      "route_distribution",
+      "route_stop_coverage"
+    ]
+  },
+  "top_scheduled_visits": [
+    {
+      "stop_id": "10802",
+      "stop_name": "Cultural Centre station, platform 1",
+      "scheduled_stop_visit_count": 20001,
+      "distinct_route_count": 44,
+      "distinct_trip_count": 20001
+    },
+    {
+      "stop_id": "19064",
+      "stop_name": "South Bank busway station, platform 4",
+      "scheduled_stop_visit_count": 14613,
+      "distinct_route_count": 37,
+      "distinct_trip_count": 14613
+    },
+    {
+      "stop_id": "11168",
+      "stop_name": "Cultural Centre station, platform 2",
+      "scheduled_stop_visit_count": 14613,
+      "distinct_route_count": 37,
+      "distinct_trip_count": 14613
+    },
+    {
+      "stop_id": "19052",
+      "stop_name": "South Bank busway station, platform 5",
+      "scheduled_stop_visit_count": 14319,
+      "distinct_route_count": 33,
+      "distinct_trip_count": 14319
+    },
+    {
+      "stop_id": "19063",
+      "stop_name": "Mater Hill station, platform 2",
+      "scheduled_stop_visit_count": 13935,
+      "distinct_route_count": 32,
+      "distinct_trip_count": 13935
+    },
+    {
+      "stop_id": "19051",
+      "stop_name": "Mater Hill station, platform 1",
+      "scheduled_stop_visit_count": 13646,
+      "distinct_route_count": 28,
+      "distinct_trip_count": 13646
+    },
+    {
+      "stop_id": "10793",
+      "stop_name": "Roma Street busway, platform 1",
+      "scheduled_stop_visit_count": 12134,
+      "distinct_route_count": 39,
+      "distinct_trip_count": 12134
+    },
+    {
+      "stop_id": "10792",
+      "stop_name": "Roma Street busway, platform 2",
+      "scheduled_stop_visit_count": 11736,
+      "distinct_route_count": 32,
+      "distinct_trip_count": 11736
+    },
+    {
+      "stop_id": "19062",
+      "stop_name": "Woolloongabba station, platform 2",
+      "scheduled_stop_visit_count": 9923,
+      "distinct_route_count": 33,
+      "distinct_trip_count": 9923
+    },
+    {
+      "stop_id": "19050",
+      "stop_name": "Woolloongabba station, platform 1",
+      "scheduled_stop_visit_count": 9795,
+      "distinct_route_count": 34,
+      "distinct_trip_count": 9795
+    },
+    {
+      "stop_id": "10820",
+      "stop_name": "Griffith University station, platform 1",
+      "scheduled_stop_visit_count": 7326,
+      "distinct_route_count": 42,
+      "distinct_trip_count": 7326
+    },
+    {
+      "stop_id": "10819",
+      "stop_name": "Griffith University station, platform 2",
+      "scheduled_stop_visit_count": 7240,
+      "distinct_route_count": 45,
+      "distinct_trip_count": 7240
+    },
+    {
+      "stop_id": "919",
+      "stop_name": "Queen Street station",
+      "scheduled_stop_visit_count": 7112,
+      "distinct_route_count": 10,
+      "distinct_trip_count": 7112
+    },
+    {
+      "stop_id": "10814",
+      "stop_name": "Buranda busway, platform 4",
+      "scheduled_stop_visit_count": 6807,
+      "distinct_route_count": 49,
+      "distinct_trip_count": 6807
+    },
+    {
+      "stop_id": "10813",
+      "stop_name": "Buranda busway, platform 3",
+      "scheduled_stop_visit_count": 6765,
+      "distinct_route_count": 52,
+      "distinct_trip_count": 6765
+    },
+    {
+      "stop_id": "896",
+      "stop_name": "RBWH station, platform 2",
+      "scheduled_stop_visit_count": 6349,
+      "distinct_route_count": 23,
+      "distinct_trip_count": 6349
+    },
+    {
+      "stop_id": "28",
+      "stop_name": "Adelaide Street Stop 28 near Hutton Lane",
+      "scheduled_stop_visit_count": 6246,
+      "distinct_route_count": 32,
+      "distinct_trip_count": 6246
+    },
+    {
+      "stop_id": "897",
+      "stop_name": "RBWH station, platform 1",
+      "scheduled_stop_visit_count": 6215,
+      "distinct_route_count": 21,
+      "distinct_trip_count": 6215
+    },
+    {
+      "stop_id": "892",
+      "stop_name": "Normanby station, platform 2",
+      "scheduled_stop_visit_count": 6060,
+      "distinct_route_count": 22,
+      "distinct_trip_count": 6060
+    },
+    {
+      "stop_id": "893",
+      "stop_name": "Normanby station, platform 1",
+      "scheduled_stop_visit_count": 5997,
+      "distinct_route_count": 22,
+      "distinct_trip_count": 5997
+    }
+  ],
+  "top_route_coverage": [
+    {
+      "stop_id": "10813",
+      "stop_name": "Buranda busway, platform 3",
+      "scheduled_stop_visit_count": 6765,
+      "distinct_route_count": 52,
+      "distinct_trip_count": 6765
+    },
+    {
+      "stop_id": "10814",
+      "stop_name": "Buranda busway, platform 4",
+      "scheduled_stop_visit_count": 6807,
+      "distinct_route_count": 49,
+      "distinct_trip_count": 6807
+    },
+    {
+      "stop_id": "10819",
+      "stop_name": "Griffith University station, platform 2",
+      "scheduled_stop_visit_count": 7240,
+      "distinct_route_count": 45,
+      "distinct_trip_count": 7240
+    },
+    {
+      "stop_id": "10802",
+      "stop_name": "Cultural Centre station, platform 1",
+      "scheduled_stop_visit_count": 20001,
+      "distinct_route_count": 44,
+      "distinct_trip_count": 20001
+    },
+    {
+      "stop_id": "10820",
+      "stop_name": "Griffith University station, platform 1",
+      "scheduled_stop_visit_count": 7326,
+      "distinct_route_count": 42,
+      "distinct_trip_count": 7326
+    },
+    {
+      "stop_id": "10793",
+      "stop_name": "Roma Street busway, platform 1",
+      "scheduled_stop_visit_count": 12134,
+      "distinct_route_count": 39,
+      "distinct_trip_count": 12134
+    },
+    {
+      "stop_id": "319503",
+      "stop_name": "Browns Plains station, stop 2B",
+      "scheduled_stop_visit_count": 243,
+      "distinct_route_count": 38,
+      "distinct_trip_count": 243
+    },
+    {
+      "stop_id": "10822",
+      "stop_name": "Upper Mt Gravatt station, platform 1",
+      "scheduled_stop_visit_count": 4424,
+      "distinct_route_count": 37,
+      "distinct_trip_count": 4424
+    },
+    {
+      "stop_id": "19064",
+      "stop_name": "South Bank busway station, platform 4",
+      "scheduled_stop_visit_count": 14613,
+      "distinct_route_count": 37,
+      "distinct_trip_count": 14613
+    },
+    {
+      "stop_id": "10824",
+      "stop_name": "Eight Mile Plains station, platform 1",
+      "scheduled_stop_visit_count": 2553,
+      "distinct_route_count": 37,
+      "distinct_trip_count": 2553
+    },
+    {
+      "stop_id": "11168",
+      "stop_name": "Cultural Centre station, platform 2",
+      "scheduled_stop_visit_count": 14613,
+      "distinct_route_count": 37,
+      "distinct_trip_count": 14613
+    },
+    {
+      "stop_id": "10821",
+      "stop_name": "Upper Mt Gravatt station, platform 2",
+      "scheduled_stop_visit_count": 4251,
+      "distinct_route_count": 35,
+      "distinct_trip_count": 4251
+    },
+    {
+      "stop_id": "227",
+      "stop_name": "Wickham Street Stop 227 near Little St",
+      "scheduled_stop_visit_count": 5601,
+      "distinct_route_count": 35,
+      "distinct_trip_count": 5571
+    },
+    {
+      "stop_id": "19050",
+      "stop_name": "Woolloongabba station, platform 1",
+      "scheduled_stop_visit_count": 9795,
+      "distinct_route_count": 34,
+      "distinct_trip_count": 9795
+    },
+    {
+      "stop_id": "19052",
+      "stop_name": "South Bank busway station, platform 5",
+      "scheduled_stop_visit_count": 14319,
+      "distinct_route_count": 33,
+      "distinct_trip_count": 14319
+    },
+    {
+      "stop_id": "19062",
+      "stop_name": "Woolloongabba station, platform 2",
+      "scheduled_stop_visit_count": 9923,
+      "distinct_route_count": 33,
+      "distinct_trip_count": 9923
+    },
+    {
+      "stop_id": "19063",
+      "stop_name": "Mater Hill station, platform 2",
+      "scheduled_stop_visit_count": 13935,
+      "distinct_route_count": 32,
+      "distinct_trip_count": 13935
+    },
+    {
+      "stop_id": "28",
+      "stop_name": "Adelaide Street Stop 28 near Hutton Lane",
+      "scheduled_stop_visit_count": 6246,
+      "distinct_route_count": 32,
+      "distinct_trip_count": 6246
+    },
+    {
+      "stop_id": "10792",
+      "stop_name": "Roma Street busway, platform 2",
+      "scheduled_stop_visit_count": 11736,
+      "distinct_route_count": 32,
+      "distinct_trip_count": 11736
+    },
+    {
+      "stop_id": "315245",
+      "stop_name": "Helensvale State High School",
+      "scheduled_stop_visit_count": 93,
+      "distinct_route_count": 31,
+      "distinct_trip_count": 93
+    }
+  ],
+  "route_distribution": [
+    {
+      "distinct_route_count": 1,
+      "stop_count": 3243
+    },
+    {
+      "distinct_route_count": 2,
+      "stop_count": 2785
+    },
+    {
+      "distinct_route_count": 3,
+      "stop_count": 2456
+    },
+    {
+      "distinct_route_count": 4,
+      "stop_count": 1941
+    },
+    {
+      "distinct_route_count": 5,
+      "stop_count": 1548
+    },
+    {
+      "distinct_route_count": 6,
+      "stop_count": 1303
+    },
+    {
+      "distinct_route_count": 7,
+      "stop_count": 977
+    },
+    {
+      "distinct_route_count": 8,
+      "stop_count": 735
+    },
+    {
+      "distinct_route_count": 9,
+      "stop_count": 524
+    },
+    {
+      "distinct_route_count": 10,
+      "stop_count": 411
+    },
+    {
+      "distinct_route_count": 11,
+      "stop_count": 315
+    },
+    {
+      "distinct_route_count": 12,
+      "stop_count": 215
+    },
+    {
+      "distinct_route_count": 13,
+      "stop_count": 137
+    },
+    {
+      "distinct_route_count": 14,
+      "stop_count": 102
+    },
+    {
+      "distinct_route_count": 15,
+      "stop_count": 70
+    },
+    {
+      "distinct_route_count": 16,
+      "stop_count": 52
+    },
+    {
+      "distinct_route_count": 17,
+      "stop_count": 44
+    },
+    {
+      "distinct_route_count": 18,
+      "stop_count": 26
+    },
+    {
+      "distinct_route_count": 19,
+      "stop_count": 24
+    },
+    {
+      "distinct_route_count": 20,
+      "stop_count": 19
+    },
+    {
+      "distinct_route_count": 21,
+      "stop_count": 18
+    },
+    {
+      "distinct_route_count": 22,
+      "stop_count": 16
+    },
+    {
+      "distinct_route_count": 23,
+      "stop_count": 5
+    },
+    {
+      "distinct_route_count": 24,
+      "stop_count": 4
+    },
+    {
+      "distinct_route_count": 25,
+      "stop_count": 6
+    },
+    {
+      "distinct_route_count": 26,
+      "stop_count": 4
+    },
+    {
+      "distinct_route_count": 27,
+      "stop_count": 2
+    },
+    {
+      "distinct_route_count": 28,
+      "stop_count": 5
+    },
+    {
+      "distinct_route_count": 29,
+      "stop_count": 2
+    },
+    {
+      "distinct_route_count": 30,
+      "stop_count": 1
+    },
+    {
+      "distinct_route_count": 31,
+      "stop_count": 1
+    },
+    {
+      "distinct_route_count": 32,
+      "stop_count": 3
+    },
+    {
+      "distinct_route_count": 33,
+      "stop_count": 2
+    },
+    {
+      "distinct_route_count": 34,
+      "stop_count": 1
+    },
+    {
+      "distinct_route_count": 35,
+      "stop_count": 2
+    },
+    {
+      "distinct_route_count": 37,
+      "stop_count": 4
+    },
+    {
+      "distinct_route_count": 38,
+      "stop_count": 1
+    },
+    {
+      "distinct_route_count": 39,
+      "stop_count": 1
+    },
+    {
+      "distinct_route_count": 42,
+      "stop_count": 1
+    },
+    {
+      "distinct_route_count": 44,
+      "stop_count": 1
+    },
+    {
+      "distinct_route_count": 45,
+      "stop_count": 1
+    },
+    {
+      "distinct_route_count": 49,
+      "stop_count": 1
+    },
+    {
+      "distinct_route_count": 52,
+      "stop_count": 1
+    }
+  ],
+  "route_stop_coverage": [
+    {
+      "route_id": "8016-10",
+      "route_short_name": "8016",
+      "route_long_name": "Salisbury, Wellers Hill, East Brisbane",
+      "distinct_stop_count": 171
+    },
+    {
+      "route_id": "326-4",
+      "route_short_name": "326",
+      "route_long_name": "Carseldine - Toombul via Sandgate, Geebung",
+      "distinct_stop_count": 148
+    },
+    {
+      "route_id": "999-8",
+      "route_short_name": "999",
+      "route_long_name": "Kippa-Ring, Sandgate, Nudgee, Clayfield (School)",
+      "distinct_stop_count": 147
+    },
+    {
+      "route_id": "306-4",
+      "route_short_name": "306",
+      "route_long_name": "Nudgee/Toombul - City",
+      "distinct_stop_count": 145
+    },
+    {
+      "route_id": "327-4",
+      "route_short_name": "327",
+      "route_long_name": "Strathpine - Bracken Ridge & Toombul",
+      "distinct_stop_count": 143
+    },
+    {
+      "route_id": "116-4",
+      "route_short_name": "116",
+      "route_long_name": "Upper Mt Gravatt - City",
+      "distinct_stop_count": 141
+    },
+    {
+      "route_id": "232-4",
+      "route_short_name": "232",
+      "route_long_name": "Cannon Hill - City",
+      "distinct_stop_count": 134
+    },
+    {
+      "route_id": "690-8",
+      "route_short_name": "690",
+      "route_long_name": "Kippa-Ring - Sandgate via Redcliffe",
+      "distinct_stop_count": 131
+    },
+    {
+      "route_id": "381-4",
+      "route_short_name": "381",
+      "route_long_name": "The Gap - City via Payne Road",
+      "distinct_stop_count": 131
+    },
+    {
+      "route_id": "322-4",
+      "route_short_name": "322",
+      "route_long_name": "Chermside - City via Toombul",
+      "distinct_stop_count": 130
+    },
+    {
+      "route_id": "8019-10",
+      "route_short_name": "8019",
+      "route_long_name": "Eight Mile Plains, Tarragindi, Coopooroo",
+      "distinct_stop_count": 129
+    },
+    {
+      "route_id": "361-4",
+      "route_short_name": "361",
+      "route_long_name": "Mitchelton - City",
+      "distinct_stop_count": 128
+    },
+    {
+      "route_id": "227-4",
+      "route_short_name": "227",
+      "route_long_name": "Wynnum - City",
+      "distinct_stop_count": 128
+    },
+    {
+      "route_id": "6702-8",
+      "route_short_name": "6702",
+      "route_long_name": "Living Faith, Grace Lutheran, Redcliffe",
+      "distinct_stop_count": 127
+    },
+    {
+      "route_id": "620-13",
+      "route_short_name": "620",
+      "route_long_name": "Noosa Heads - Maroochydore via Peregian Beach",
+      "distinct_stop_count": 125
+    },
+    {
+      "route_id": "8010-10",
+      "route_short_name": "8010",
+      "route_long_name": "Mansfield, Loreto, Villanova, Cannon Hill",
+      "distinct_stop_count": 125
+    },
+    {
+      "route_id": "562-7",
+      "route_short_name": "562",
+      "route_long_name": "Loganholme - Beenleigh",
+      "distinct_stop_count": 124
+    },
+    {
+      "route_id": "113-4",
+      "route_short_name": "113",
+      "route_long_name": "Mt Gravatt Central - City",
+      "distinct_stop_count": 124
+    },
+    {
+      "route_id": "8015-10",
+      "route_short_name": "8015",
+      "route_long_name": "Sunnybank, Mt Gravatt, Carindale, Moreton Bay Coll",
+      "distinct_stop_count": 123
+    },
+    {
+      "route_id": "S740-4",
+      "route_short_name": "S740",
+      "route_long_name": "Waterworks Rd - Centenary Pool",
+      "distinct_stop_count": 121
+    },
+    {
+      "route_id": "6871-15",
+      "route_short_name": "6871",
+      "route_long_name": "MountAlvernia, Padua, Craigslea, StPauls",
+      "distinct_stop_count": 121
+    },
+    {
+      "route_id": "123-4",
+      "route_short_name": "123",
+      "route_long_name": "Griffith University - Garden City via Sunnybank",
+      "distinct_stop_count": 119
+    },
+    {
+      "route_id": "680-8",
+      "route_short_name": "680",
+      "route_long_name": "Redcliffe - Chermside via North Lakes and Petrie",
+      "distinct_stop_count": 118
+    },
+    {
+      "route_id": "5802-25",
+      "route_short_name": "5802",
+      "route_long_name": "Noosaville (Goodchap St) - Sunshine Coast Grammar",
+      "distinct_stop_count": 118
+    },
+    {
+      "route_id": "550-7",
+      "route_short_name": "550",
+      "route_long_name": "Springwood - Browns Plains",
+      "distinct_stop_count": 116
+    },
+    {
+      "route_id": "172-4",
+      "route_short_name": "172",
+      "route_long_name": "Garden City - PA Hospital via Greenslopes",
+      "distinct_stop_count": 114
+    },
+    {
+      "route_id": "8014-10",
+      "route_short_name": "8014",
+      "route_long_name": "Wellers Hill, Holland Park, Cannon Hill",
+      "distinct_stop_count": 114
+    },
+    {
+      "route_id": "353-4",
+      "route_short_name": "353",
+      "route_long_name": "Chermside - City via McDowall",
+      "distinct_stop_count": 114
+    },
+    {
+      "route_id": "560-7",
+      "route_short_name": "560",
+      "route_long_name": "Browns Plains - Loganholme",
+      "distinct_stop_count": 114
+    },
+    {
+      "route_id": "380-4",
+      "route_short_name": "380",
+      "route_long_name": "The Gap - City via Hilder Road",
+      "distinct_stop_count": 113
+    }
+  ]
+}

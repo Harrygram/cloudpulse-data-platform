@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import duckdb
@@ -5,13 +6,17 @@ import duckdb
 GOLD_DIR = Path("data/gold")
 
 
-def validate_gold() -> None:
+def validate_gold() -> bool:
+    print("CLOUDPULSE - GOLD VALIDATION")
+    print("=" * 55)
+
+    if not GOLD_DIR.exists():
+        print(f"FAIL: Gold directory not found: {GOLD_DIR}")
+        return False
+
     connection = duckdb.connect(database=":memory:")
 
     try:
-        print("CLOUDPULSE - GOLD VALIDATION")
-        print("=" * 55)
-
         checks = [
             ("route_summary", "route_id"),
             ("stop_summary", "stop_id"),
@@ -56,12 +61,17 @@ def validate_gold() -> None:
 
         if failures == 0:
             print("GOLD VALIDATION PASSED")
-        else:
-            print("GOLD VALIDATION FAILED")
+            return True
+
+        print("GOLD VALIDATION FAILED")
+        return False
 
     finally:
         connection.close()
 
 
 if __name__ == "__main__":
-    validate_gold()
+    success = validate_gold()
+
+    if not success:
+        raise SystemExit(1)

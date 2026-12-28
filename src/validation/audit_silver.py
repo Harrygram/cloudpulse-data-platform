@@ -1,8 +1,13 @@
+
+from datetime import datetime, timezone
 from pathlib import Path
+import json
 
 import duckdb
 
 SILVER_DIR = Path("data/silver")
+REPORT_DIR = Path("reports")
+REPORT_FILE = REPORT_DIR / "silver_data_quality_audit.json"
 
 
 def count_rows(connection, file, condition):
@@ -47,19 +52,14 @@ def run_silver_checks(connection, silver_dir=SILVER_DIR):
     for table, description, condition in checks:
         file = silver_dir / f"{table}.parquet"
 
-        invalid_count = count_rows(
-            connection,
-            file,
-            condition,
-        )
+        invalid_count = count_rows(connection, file, condition)
 
-        results["invalid_checks"].append(
-            {
-                "table": table,
-                "description": description,
-                "count": invalid_count,
-            }
-        )
+        results["invalid_checks"].append({
+            "table": table,
+            "description": description,
+            "count": invalid_count,
+            "status": "PASS" if invalid_count == 0 else "FAIL",
+        })
 
     for table, column in null_checks:
         file = silver_dir / f"{table}.parquet"
@@ -70,31 +70,62 @@ def run_silver_checks(connection, silver_dir=SILVER_DIR):
             f'"{column}" IS NULL',
         )
 
-        results["null_checks"].append(
-            {
-                "table": table,
-                "column": column,
-                "count": null_count,
-            }
-        )
+        results["null_checks"].append({
+            "table": table,
+            "column": column,
+            "count": null_count,
+            "status": "PASS" if null_count == 0 else "FAIL",
+        })
 
     return results
 
 
-def audit_silver():
+def audit_silver() -> bool:
     connection = duckdb.connect(database=":memory:")
 
     try:
         results = run_silver_checks(connection)
 
+        all_checks = (
+            results["invalid_checks"] + results["null_checks"]
+        )
+
+        passed = sum(
+            check["status"] == "PASS"
+            for check in all_checks
+        )
+
+        failed = len(all_checks) - passed
+
+        success = failed == 0
+
+        report = {
+            "project": "CloudPulse",
+            "report_type": "silver_data_quality_audit",
+            "layer": "silver",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "overall_status": "PASS" if success else "FAIL",
+            "summary": {
+                "total_checks": len(all_checks),
+                "passed_checks": passed,
+                "failed_checks": failed,
+            },
+            "results": results,
+        }
+
+        REPORT_DIR.mkdir(parents=True, exist_ok=True)
+
+        REPORT_FILE.write_text(
+            json.dumps(report, indent=4),
+            encoding="utf-8",
+        )
+
         print("CLOUDPULSE - SILVER DATA QUALITY AUDIT")
         print("=" * 60)
 
         for check in results["invalid_checks"]:
-            status = "PASS" if check["count"] == 0 else "REVIEW"
-
             print(
-                f"{status}: {check['table']} - "
+                f"{check['status']}: {check['table']} - "
                 f"{check['description']}: {check['count']:,}"
             )
 
@@ -102,14 +133,27 @@ def audit_silver():
         print("-" * 60)
 
         for check in results["null_checks"]:
-            print(f"{check['table']}.{check['column']:<25} {check['count']:>12,} NULLs")
+            print(
+                f"{check['table']}.{check['column']:<25} "
+                f"{check['count']:>12,} NULLs "
+                f"[{check['status']}]"
+            )
 
         print("\n" + "=" * 60)
-        print("DATA QUALITY AUDIT COMPLETE")
+        print(f"TOTAL CHECKS: {len(all_checks)}")
+        print(f"PASSED: {passed}")
+        print(f"FAILED: {failed}")
+        print(f"OVERALL STATUS: {report['overall_status']}")
+        print(f"\nJSON REPORT SAVED: {REPORT_FILE}")
+
+        return success
 
     finally:
         connection.close()
 
 
 if __name__ == "__main__":
-    audit_silver()
+    success = audit_silver()
+
+    if not success:
+        raise SystemExit(1)

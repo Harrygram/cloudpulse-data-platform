@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import duckdb
@@ -6,7 +7,7 @@ SILVER_DIR = Path("data/silver")
 GOLD_DIR = Path("data/gold")
 
 
-def validate_daily_frequency() -> None:
+def validate_daily_frequency() -> bool:
     connection = duckdb.connect(database=":memory:")
 
     try:
@@ -201,7 +202,13 @@ def validate_daily_frequency() -> None:
             ("Departure counts match", result[3] == 0),
             ("Service counts match", result[4] == 0),
             ("No duplicate groups", duplicate_groups == 0),
-            ("Valid service-hour range", totals[4] >= 0 and totals[5] <= 48),
+            (
+                "Valid service-hour range",
+                totals[4] is not None
+                and totals[5] is not None
+                and totals[4] >= 0
+                and totals[5] <= 48,
+            ),
         ]
 
         print("\nCHECK RESULTS")
@@ -213,12 +220,17 @@ def validate_daily_frequency() -> None:
 
         if all(passed for _, passed in checks):
             print("DAILY FREQUENCY VALIDATION PASSED")
-        else:
-            print("DAILY FREQUENCY VALIDATION FAILED")
+            return True
+
+        print("DAILY FREQUENCY VALIDATION FAILED")
+        return False
 
     finally:
         connection.close()
 
 
 if __name__ == "__main__":
-    validate_daily_frequency()
+    success = validate_daily_frequency()
+
+    if not success:
+        raise SystemExit(1)

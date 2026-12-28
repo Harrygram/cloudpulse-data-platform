@@ -1,0 +1,171 @@
+
+{
+    "project": "CloudPulse",
+    "manifest_version": "1.0",
+    "generated_at": "2026-12-28",
+    "storage": {
+        "provider": "AWS",
+        "service": "Amazon S3",
+        "bucket": "cloudpulse-data-lake-2026",
+        "region": "ap-southeast-2"
+    },
+    "datasets": [
+        {
+            "name": "SEQ GTFS Source Archive",
+            "layer": "raw",
+            "s3_key": "raw/SEQ_SCH_GTFS.zip",
+            "format": "ZIP",
+            "description": "Original South East Queensland GTFS source archive."
+        },
+        {
+            "name": "Agency",
+            "layer": "bronze",
+            "s3_key": "bronze/agency.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Calendar",
+            "layer": "bronze",
+            "s3_key": "bronze/calendar.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Calendar Dates",
+            "layer": "bronze",
+            "s3_key": "bronze/calendar_dates.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Feed Info",
+            "layer": "bronze",
+            "s3_key": "bronze/feed_info.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Routes",
+            "layer": "bronze",
+            "s3_key": "bronze/routes.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Shapes",
+            "layer": "bronze",
+            "s3_key": "bronze/shapes.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Stop Times",
+            "layer": "bronze",
+            "s3_key": "bronze/stop_times.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Stops",
+            "layer": "bronze",
+            "s3_key": "bronze/stops.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Trips",
+            "layer": "bronze",
+            "s3_key": "bronze/trips.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Agency",
+            "layer": "silver",
+            "s3_key": "silver/agency.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Calendar",
+            "layer": "silver",
+            "s3_key": "silver/calendar.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Calendar Dates",
+            "layer": "silver",
+            "s3_key": "silver/calendar_dates.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Feed Info",
+            "layer": "silver",
+            "s3_key": "silver/feed_info.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Routes",
+            "layer": "silver",
+            "s3_key": "silver/routes.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Shapes",
+            "layer": "silver",
+            "s3_key": "silver/shapes.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Stop Times",
+            "layer": "silver",
+            "s3_key": "silver/stop_times.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Stops",
+            "layer": "silver",
+            "s3_key": "silver/stops.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Trips",
+            "layer": "silver",
+            "s3_key": "silver/trips.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Route Consistency",
+            "layer": "gold",
+            "s3_key": "gold/route_consistency.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Route Daily Frequency",
+            "layer": "gold",
+            "s3_key": "gold/route_daily_frequency.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Route Hourly Frequency",
+            "layer": "gold",
+            "s3_key": "gold/route_hourly_frequency.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Route Summary",
+            "layer": "gold",
+            "s3_key": "gold/route_summary.parquet",
+            "format": "Parquet"
+        },
+        {
+            "name": "Stop Summary",
+            "layer": "gold",
+            "s3_key": "gold/stop_summary.parquet",
+            "format": "Parquet"
+        }
+    ],
+    "dataset_count": 24,
+    "layer_summary": {
+        "raw": 1,
+        "bronze": 9,
+        "silver": 9,
+        "gold": 5
+    },
+    "notes": [
+        "The manifest describes the 24 data files uploaded to the S3 data lake.",
+        "Bronze and Silver contain corresponding GTFS tables at different processing stages.",
+        "Gold contains aggregated analytical datasets."
+    ]
+}

@@ -1,0 +1,15 @@
+{
+  "metrics": {
+    "total_departures": 1097330,
+    "total_routes": 1922,
+    "total_stops": 17010,
+    "operating_dates": 61,
+    "coverage_start": "2026-11-26T00:00:00.000",
+    "coverage_end": "2027-01-25T00:00:00.000"
+  },
+  "metadata": {
+    "dataset": "South East Queensland Scheduled Transport",
+    "source": "TransLink GTFS Schedule Feed",
+    "metric_scope": "Scheduled service, not actual passenger activity"
+  }
+}

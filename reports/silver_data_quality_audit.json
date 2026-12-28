@@ -1,0 +1,102 @@
+{
+    "project": "CloudPulse",
+    "report_type": "silver_data_quality_audit",
+    "layer": "silver",
+    "generated_at": "2026-12-28T20:32:12.065167+00:00",
+    "overall_status": "PASS",
+    "summary": {
+        "total_checks": 14,
+        "passed_checks": 14,
+        "failed_checks": 0
+    },
+    "results": {
+        "invalid_checks": [
+            {
+                "table": "shapes",
+                "description": "Invalid latitude",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "shapes",
+                "description": "Invalid longitude",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "stops",
+                "description": "Invalid latitude",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "stops",
+                "description": "Invalid longitude",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "stop_times",
+                "description": "Negative arrival seconds",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "stop_times",
+                "description": "Negative departure seconds",
+                "count": 0,
+                "status": "PASS"
+            }
+        ],
+        "null_checks": [
+            {
+                "table": "shapes",
+                "column": "shape_pt_lat",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "shapes",
+                "column": "shape_pt_lon",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "stops",
+                "column": "stop_lat",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "stops",
+                "column": "stop_lon",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "stop_times",
+                "column": "arrival_seconds",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "stop_times",
+                "column": "departure_seconds",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "calendar",
+                "column": "start_date",
+                "count": 0,
+                "status": "PASS"
+            },
+            {
+                "table": "calendar",
+                "column": "end_date",
+                "count": 0,
+                "status": "PASS"
+            }
+        ]
+    }
+}

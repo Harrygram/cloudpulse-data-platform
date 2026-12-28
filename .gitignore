@@ -1,4 +1,3 @@
-
 .venv/
 __pycache__/
 .pytest_cache/
@@ -26,5 +25,9 @@ data/silver/*
 .venv/
 .venv-*/
 
-# Generated Plotly reports
+# Local inspection scripts
+check_schema.py
+inspect_consistency.py
+
+# Generated interactive HTML reports
 reports/*.html

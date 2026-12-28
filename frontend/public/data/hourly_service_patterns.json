@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "title": "Hourly Service Patterns",
+    "description": "Average scheduled departures per day, comparing weekdays and weekends.",
+    "unit": "scheduled departures per day",
+    "weekday_dates": 43,
+    "weekend_dates": 18,
+    "service_hour_note": "Hours 24-29 represent extended GTFS service hours after service-day midnight."
+  },
+  "data": [
+    {
+      "service_hour": 0,
+      "service_hour_label": "00:00",
+      "avg_weekday_departures": 0.0,
+      "avg_weekend_departures": 14.17
+    },
+    {
+      "service_hour": 1,
+      "service_hour_label": "01:00",
+      "avg_weekday_departures": 0.02,
+      "avg_weekend_departures": 42.56
+    },
+    {
+      "service_hour": 2,
+      "service_hour_label": "02:00",
+      "avg_weekday_departures": 0.02,
+      "avg_weekend_departures": 43.5
+    },
+    {
+      "service_hour": 3,
+      "service_hour_label": "03:00",
+      "avg_weekday_departures": 2.91,
+      "avg_weekend_departures": 47.5
+    },
+    {
+      "service_hour": 4,
+      "service_hour_label": "04:00",
+      "avg_weekday_departures": 78.72,
+      "avg_weekend_departures": 66.56
+    },
+    {
+      "service_hour": 5,
+      "service_hour_label": "05:00",
+      "avg_weekday_departures": 421.84,
+      "avg_weekend_departures": 130.17
+    },
+    {
+      "service_hour": 6,
+      "service_hour_label": "06:00",
+      "avg_weekday_departures": 1229.0,
+      "avg_weekend_departures": 362.61
+    },
+    {
+      "service_hour": 7,
+      "service_hour_label": "07:00",
+      "avg_weekday_departures": 1797.3,
+      "avg_weekend_departures": 637.5
+    },
+    {
+      "service_hour": 8,
+      "service_hour_label": "08:00",
+      "avg_weekday_departures": 1451.74,
+      "avg_weekend_departures": 812.33
+    },
+    {
+      "service_hour": 9,
+      "service_hour_label": "09:00",
+      "avg_weekday_departures": 1234.84,
+      "avg_weekend_departures": 877.94
+    },
+    {
+      "service_hour": 10,
+      "service_hour_label": "10:00",
+      "avg_weekday_departures": 1169.88,
+      "avg_weekend_departures": 885.78
+    },
+    {
+      "service_hour": 11,
+      "service_hour_label": "11:00",
+      "avg_weekday_departures": 1159.6,
+      "avg_weekend_departures": 882.39
+    },
+    {
+      "service_hour": 12,
+      "service_hour_label": "12:00",
+      "avg_weekday_departures": 1155.09,
+      "avg_weekend_departures": 874.22
+    },
+    {
+      "service_hour": 13,
+      "service_hour_label": "13:00",
+      "avg_weekday_departures": 1167.26,
+      "avg_weekend_departures": 880.5
+    },
+    {
+      "service_hour": 14,
+      "service_hour_label": "14:00",
+      "avg_weekday_departures": 1329.23,
+      "avg_weekend_departures": 883.44
+    },
+    {
+      "service_hour": 15,
+      "service_hour_label": "15:00",
+      "avg_weekday_departures": 1545.3,
+      "avg_weekend_departures": 880.39
+    },
+    {
+      "service_hour": 16,
+      "service_hour_label": "16:00",
+      "avg_weekday_departures": 1588.84,
+      "avg_weekend_departures": 860.89
+    },
+    {
+      "service_hour": 17,
+      "service_hour_label": "17:00",
+      "avg_weekday_departures": 1530.21,
+      "avg_weekend_departures": 765.44
+    },
+    {
+      "service_hour": 18,
+      "service_hour_label": "18:00",
+      "avg_weekday_departures": 1103.65,
+      "avg_weekend_departures": 602.61
+    },
+    {
+      "service_hour": 19,
+      "service_hour_label": "19:00",
+      "avg_weekday_departures": 700.7,
+      "avg_weekend_departures": 464.72
+    },
+    {
+      "service_hour": 20,
+      "service_hour_label": "20:00",
+      "avg_weekday_departures": 542.42,
+      "avg_weekend_departures": 420.44
+    },
+    {
+      "service_hour": 21,
+      "service_hour_label": "21:00",
+      "avg_weekday_departures": 452.21,
+      "avg_weekend_departures": 383.39
+    },
+    {
+      "service_hour": 22,
+      "service_hour_label": "22:00",
+      "avg_weekday_departures": 361.77,
+      "avg_weekend_departures": 330.39
+    },
+    {
+      "service_hour": 23,
+      "service_hour_label": "23:00",
+      "avg_weekday_departures": 206.84,
+      "avg_weekend_departures": 183.0
+    },
+    {
+      "service_hour": 24,
+      "service_hour_label": "+00:00",
+      "avg_weekday_departures": 48.7,
+      "avg_weekend_departures": 70.44
+    },
+    {
+      "service_hour": 25,
+      "service_hour_label": "+01:00",
+      "avg_weekday_departures": 12.42,
+      "avg_weekend_departures": 17.78
+    },
+    {
+      "service_hour": 26,
+      "service_hour_label": "+02:00",
+      "avg_weekday_departures": 8.81,
+      "avg_weekend_departures": 10.5
+    },
+    {
+      "service_hour": 27,
+      "service_hour_label": "+03:00",
+      "avg_weekday_departures": 7.84,
+      "avg_weekend_departures": 9.5
+    },
+    {
+      "service_hour": 28,
+      "service_hour_label": "+04:00",
+      "avg_weekday_departures": 2.58,
+      "avg_weekend_departures": 3.5
+    },
+    {
+      "service_hour": 29,
+      "service_hour_label": "+05:00",
+      "avg_weekday_departures": 0.16,
+      "avg_weekend_departures": 0.5
+    }
+  ]
+}

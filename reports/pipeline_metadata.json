@@ -1,0 +1,117 @@
+
+{
+    "project": "CloudPulse",
+    "description": "A public transport data engineering and analytics platform built using South East Queensland GTFS scheduled transit data.",
+    "metadata_version": "1.0",
+    "generated_at": "2026-12-28",
+    "data_source": {
+        "name": "South East Queensland GTFS",
+        "format": "GTFS ZIP",
+        "filename": "SEQ_SCH_GTFS.zip",
+        "data_type": "Scheduled public transport service information"
+    },
+    "technology_stack": {
+        "programming_language": "Python",
+        "data_processing": [
+            "DuckDB",
+            "Pandas",
+            "PyArrow"
+        ],
+        "visualisation": [
+            "Plotly",
+            "Next.js",
+            "React",
+            "TypeScript"
+        ],
+        "cloud_platform": "Amazon Web Services",
+        "cloud_region": "ap-southeast-2",
+        "cloud_storage": "Amazon S3"
+    },
+    "pipeline": {
+        "architecture": "Multi-layer data lake architecture",
+        "layers": [
+            {
+                "name": "Raw",
+                "s3_prefix": "raw/",
+                "description": "Original GTFS source archive."
+            },
+            {
+                "name": "Bronze",
+                "s3_prefix": "bronze/",
+                "description": "Ingested GTFS datasets stored in Parquet format."
+            },
+            {
+                "name": "Silver",
+                "s3_prefix": "silver/",
+                "description": "Cleaned and standardised datasets prepared for analytics."
+            },
+            {
+                "name": "Gold",
+                "s3_prefix": "gold/",
+                "description": "Aggregated route, stop, hourly and daily frequency datasets."
+            }
+        ],
+        "processing_stages": [
+            {
+                "stage": "Ingestion",
+                "scripts": [
+                    "inspect_gtfs.py",
+                    "profile_gtfs.py"
+                ]
+            },
+            {
+                "stage": "Transformation",
+                "scripts": [
+                    "bronze.py",
+                    "silver.py",
+                    "gold.py",
+                    "gold_frequency.py",
+                    "gold_daily_frequency.py"
+                ]
+            },
+            {
+                "stage": "Analytics",
+                "scripts": [
+                    "day_type_analysis.py",
+                    "hourly_service_analysis.py",
+                    "route_analytics.py",
+                    "route_consistency_analysis.py",
+                    "route_peak_analysis.py",
+                    "stop_coverage_analysis.py"
+                ]
+            },
+            {
+                "stage": "Visualisation and Export",
+                "scripts": [
+                    "day_type_chart.py",
+                    "hourly_service_chart.py",
+                    "route_consistency_chart.py",
+                    "route_frequency_chart.py",
+                    "route_peak_chart.py",
+                    "stop_coverage_chart.py",
+                    "export_dashboard_data.py"
+                ]
+            }
+        ]
+    },
+    "cloud_storage": {
+        "provider": "AWS",
+        "service": "Amazon S3",
+        "bucket": "cloudpulse-data-lake-2026",
+        "region": "ap-southeast-2",
+        "encryption": "SSE-S3",
+        "public_access": "Blocked"
+    },
+    "data_quality": {
+        "silver_audit_report": "silver_data_quality_audit.json",
+        "silver_audit_status": "PASS",
+        "silver_audit_checks": 14,
+        "silver_audit_passed": 14,
+        "silver_audit_failed": 0
+    },
+    "notes": [
+        "Analytics represent scheduled timetable information, not observed vehicle movements or passenger demand.",
+        "AWS S3 is used for cloud data lake storage.",
+        "Python and DuckDB are used for local data processing."
+    ]
+}

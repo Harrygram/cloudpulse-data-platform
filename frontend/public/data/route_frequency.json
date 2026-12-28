@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "title": "Top 20 Routes by Frequency",
+    "description": "Routes ranked by average scheduled departures per active operating day.",
+    "unit": "scheduled departures per active day",
+    "minimum_active_days": 30,
+    "routes_displayed": 20
+  },
+  "data": [
+    {
+      "route_id": "M2-4",
+      "route_short_name": "M2",
+      "route_long_name": "RBWH - UQ Lakes via City",
+      "active_operating_days": 61,
+      "avg_daily_departures": 323.08,
+      "total_scheduled_departures": 19708.0
+    },
+    {
+      "route_id": "M1-4",
+      "route_short_name": "M1",
+      "route_long_name": "Eight Mile Plains - City",
+      "active_operating_days": 61,
+      "avg_daily_departures": 322.52,
+      "total_scheduled_departures": 19674.0
+    },
+    {
+      "route_id": "L1-32",
+      "route_short_name": "L1",
+      "route_long_name": "Helensvale - Burleigh Heads",
+      "active_operating_days": 61,
+      "avg_daily_departures": 264.54,
+      "total_scheduled_departures": 16137.0
+    },
+    {
+      "route_id": "60-4",
+      "route_short_name": "60",
+      "route_long_name": "West End - Teneriffe Ferry via City/Valley",
+      "active_operating_days": 61,
+      "avg_daily_departures": 237.31,
+      "total_scheduled_departures": 14476.0
+    },
+    {
+      "route_id": "700-14",
+      "route_short_name": "700",
+      "route_long_name": "Tweed Heads - West Burleigh",
+      "active_operating_days": 61,
+      "avg_daily_departures": 228.48,
+      "total_scheduled_departures": 13937.0
+    },
+    {
+      "route_id": "199-4",
+      "route_short_name": "199",
+      "route_long_name": "West End - Teneriffe Ferry via City/Valley",
+      "active_operating_days": 61,
+      "avg_daily_departures": 210.48,
+      "total_scheduled_departures": 12839.0
+    },
+    {
+      "route_id": "412-4",
+      "route_short_name": "412",
+      "route_long_name": "University of Qld - City Express",
+      "active_operating_days": 61,
+      "avg_daily_departures": 175.72,
+      "total_scheduled_departures": 10719.0
+    },
+    {
+      "route_id": "130-4",
+      "route_short_name": "130",
+      "route_long_name": "Parkinson - City",
+      "active_operating_days": 61,
+      "avg_daily_departures": 167.44,
+      "total_scheduled_departures": 10214.0
+    },
+    {
+      "route_id": "61-4",
+      "route_short_name": "61",
+      "route_long_name": "Ashgrove Shops - Coorparoo via City",
+      "active_operating_days": 61,
+      "avg_daily_departures": 167.05,
+      "total_scheduled_departures": 10190.0
+    },
+    {
+      "route_id": "345-4",
+      "route_short_name": "345",
+      "route_long_name": "Aspley - City Express via Maundrell Terrace",
+      "active_operating_days": 61,
+      "avg_daily_departures": 166.77,
+      "total_scheduled_departures": 10173.0
+    },
+    {
+      "route_id": "150-4",
+      "route_short_name": "150",
+      "route_long_name": "Browns Plains - City Express via Runcorn",
+      "active_operating_days": 61,
+      "avg_daily_departures": 164.41,
+      "total_scheduled_departures": 10029.0
+    },
+    {
+      "route_id": "333-4",
+      "route_short_name": "333",
+      "route_long_name": "Chermside - Woolloongabba via City",
+      "active_operating_days": 61,
+      "avg_daily_departures": 163.89,
+      "total_scheduled_departures": 9997.0
+    },
+    {
+      "route_id": "222-4",
+      "route_short_name": "222",
+      "route_long_name": "Carindale - City Express via Eastern Busway",
+      "active_operating_days": 61,
+      "avg_daily_departures": 155.67,
+      "total_scheduled_departures": 9496.0
+    },
+    {
+      "route_id": "196-4",
+      "route_short_name": "196",
+      "route_long_name": "Fairfield Gardens - Merthyr via City/Valley",
+      "active_operating_days": 61,
+      "avg_daily_departures": 153.84,
+      "total_scheduled_departures": 9384.0
+    },
+    {
+      "route_id": "100-4",
+      "route_short_name": "100",
+      "route_long_name": "Forest Lake/Inala - City",
+      "active_operating_days": 61,
+      "avg_daily_departures": 152.13,
+      "total_scheduled_departures": 9280.0
+    },
+    {
+      "route_id": "120-4",
+      "route_short_name": "120",
+      "route_long_name": "Garden City - City via Tarragindi",
+      "active_operating_days": 61,
+      "avg_daily_departures": 149.03,
+      "total_scheduled_departures": 9091.0
+    },
+    {
+      "route_id": "180-4",
+      "route_short_name": "180",
+      "route_long_name": "Garden City - City Express via Mansfield",
+      "active_operating_days": 61,
+      "avg_daily_departures": 148.03,
+      "total_scheduled_departures": 9030.0
+    },
+    {
+      "route_id": "200-4",
+      "route_short_name": "200",
+      "route_long_name": "Carindale Heights - City Express",
+      "active_operating_days": 61,
+      "avg_daily_departures": 147.41,
+      "total_scheduled_departures": 8992.0
+    },
+    {
+      "route_id": "330-4",
+      "route_short_name": "330",
+      "route_long_name": "Bracken Ridge - City Express",
+      "active_operating_days": 61,
+      "avg_daily_departures": 147.07,
+      "total_scheduled_departures": 8971.0
+    },
+    {
+      "route_id": "385-4",
+      "route_short_name": "385",
+      "route_long_name": "The Gap - City Express",
+      "active_operating_days": 61,
+      "avg_daily_departures": 146.44,
+      "total_scheduled_departures": 8933.0
+    }
+  ]
+}

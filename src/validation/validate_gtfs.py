@@ -1,5 +1,6 @@
+
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 import pandas as pd
 
@@ -31,8 +32,13 @@ def check_relationship(
     return len(missing)
 
 
-def run_gtfs_checks(gtfs_file=GTFS_FILE):
+def run_gtfs_checks(gtfs_file=GTFS_FILE) -> dict:
     """Check referential integrity in the GTFS ZIP and return results."""
+
+    gtfs_file = Path(gtfs_file)
+
+    if not gtfs_file.exists():
+        raise FileNotFoundError(f"GTFS source file not found: {gtfs_file}")
 
     results = {}
 
@@ -48,9 +54,11 @@ def run_gtfs_checks(gtfs_file=GTFS_FILE):
         stop_ids = read_column(archive, "stops.txt", "stop_id")
         stop_time_stops = read_column(archive, "stop_times.txt", "stop_id")
 
-        service_ids = read_column(archive, "calendar.txt", "service_id") | read_column(
-            archive, "calendar_dates.txt", "service_id"
+        service_ids = (
+            read_column(archive, "calendar.txt", "service_id")
+            | read_column(archive, "calendar_dates.txt", "service_id")
         )
+
         trip_services = read_column(archive, "trips.txt", "service_id")
 
         relationships = [
@@ -93,17 +101,32 @@ def run_gtfs_checks(gtfs_file=GTFS_FILE):
     return results
 
 
-def validate_gtfs():
+def validate_gtfs() -> bool:
     print("CLOUDPULSE - REFERENTIAL INTEGRITY")
     print("=" * 50)
 
     results = run_gtfs_checks()
 
-    print("\n" + "=" * 50)
-    print("VALIDATION COMPLETE")
+    failures = sum(results.values())
 
-    return results
+    print("\n" + "=" * 50)
+    print(f"Total unmatched references: {failures:,}")
+
+    if failures == 0:
+        print("GTFS REFERENTIAL INTEGRITY PASSED")
+        return True
+
+    print("GTFS REFERENTIAL INTEGRITY FAILED")
+    return False
 
 
 if __name__ == "__main__":
-    validate_gtfs()
+    try:
+        success = validate_gtfs()
+
+        if not success:
+            raise SystemExit(1)
+
+    except (FileNotFoundError, BadZipFile, KeyError, ValueError) as error:
+        print(f"\nGTFS VALIDATION ERROR: {error}")
+        raise SystemExit(1) from error

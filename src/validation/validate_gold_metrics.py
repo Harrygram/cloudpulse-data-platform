@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import duckdb
@@ -6,7 +7,29 @@ SILVER_DIR = Path("data/silver")
 GOLD_DIR = Path("data/gold")
 
 
-def validate_gold_metrics() -> None:
+def validate_gold_metrics() -> bool:
+    print("CLOUDPULSE - GOLD METRIC RECONCILIATION")
+    print("=" * 60)
+
+    required_files = [
+        SILVER_DIR / "trips.parquet",
+        SILVER_DIR / "stops.parquet",
+        SILVER_DIR / "stop_times.parquet",
+        GOLD_DIR / "route_summary.parquet",
+        GOLD_DIR / "stop_summary.parquet",
+    ]
+
+    missing_files = [
+        file for file in required_files
+        if not file.exists()
+    ]
+
+    if missing_files:
+        print("FAILED: Required files are missing:")
+        for file in missing_files:
+            print(f"  - {file}")
+        return False
+
     connection = duckdb.connect(database=":memory:")
 
     trips = (SILVER_DIR / "trips.parquet").as_posix()
@@ -17,9 +40,6 @@ def validate_gold_metrics() -> None:
     stop_gold = (GOLD_DIR / "stop_summary.parquet").as_posix()
 
     try:
-        print("CLOUDPULSE - GOLD METRIC RECONCILIATION")
-        print("=" * 60)
-
         # ROUTE SUMMARY
         route_result = connection.execute(
             """
@@ -92,14 +112,21 @@ def validate_gold_metrics() -> None:
 
         print("\n" + "=" * 60)
 
-        if route_result == 0 and stop_result == 0:
+        success = route_result == 0 and stop_result == 0
+
+        if success:
             print("GOLD METRIC RECONCILIATION PASSED")
         else:
             print("GOLD METRIC RECONCILIATION FAILED")
+
+        return success
 
     finally:
         connection.close()
 
 
 if __name__ == "__main__":
-    validate_gold_metrics()
+    success = validate_gold_metrics()
+
+    if not success:
+        raise SystemExit(1)
