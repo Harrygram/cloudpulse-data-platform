@@ -43,7 +43,7 @@ def run_stage(
         print(f"\nCOMPLETED: {name}")
         return True
 
-    except Exception as error:
+    except (OSError, ValueError, RuntimeError) as error:
         print(f"\nERROR: {name}")
         print(f"Reason: {error}")
         return False

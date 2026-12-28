@@ -1,7 +1,7 @@
 
-from datetime import datetime, timezone
-from pathlib import Path
 import json
+from datetime import UTC, datetime
+from pathlib import Path
 
 import duckdb
 
@@ -103,7 +103,7 @@ def audit_silver() -> bool:
             "project": "CloudPulse",
             "report_type": "silver_data_quality_audit",
             "layer": "silver",
-            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "generated_at": datetime.now(UTC).isoformat(),
             "overall_status": "PASS" if success else "FAIL",
             "summary": {
                 "total_checks": len(all_checks),

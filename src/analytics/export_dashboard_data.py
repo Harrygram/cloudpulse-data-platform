@@ -1,9 +1,8 @@
 
-from pathlib import Path
 import json
+from pathlib import Path
 
 import duckdb
-
 
 # --------------------------------------------------
 # PROJECT CONFIGURATION
