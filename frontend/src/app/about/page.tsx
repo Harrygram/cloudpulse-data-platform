@@ -17,6 +17,10 @@ import {
     Route,
     TrendingUp,
     Layers3,
+    Clock3,
+    Server,
+    ShieldCheck,
+    HardDrive,
 } from "lucide-react";
 
 const capabilities = [
@@ -58,6 +62,7 @@ const technologies = [
     { name: "Recharts", category: "Visualisation" },
     { name: "Amazon S3", category: "Cloud Storage" },
     { name: "AWS Lambda", category: "Serverless Computing" },
+    { name: "Amazon EventBridge", category: "Scheduled Automation" },
     { name: "AWS IAM", category: "Access Management" },
     { name: "Amazon CloudWatch", category: "Monitoring & Logging" },
     { name: "AWS SDK for JavaScript v3", category: "Cloud Integration" },
@@ -93,6 +98,49 @@ const pipeline = [
         icon: BarChart3,
         color: "text-amber-400",
         background: "bg-amber-400/10",
+    },
+];
+
+const monitoringStages = [
+    {
+        stage: "01",
+        name: "Amazon EventBridge",
+        subtitle: "Scheduled trigger",
+        description:
+            "A recurring schedule triggers the health-check Lambda function every 15 minutes.",
+        icon: Clock3,
+        color: "text-purple-400",
+        background: "bg-purple-400/10",
+    },
+    {
+        stage: "02",
+        name: "AWS Lambda",
+        subtitle: "Availability checks",
+        description:
+            "A serverless Python function checks the availability of five Gold-layer datasets in Amazon S3.",
+        icon: Server,
+        color: "text-amber-400",
+        background: "bg-amber-400/10",
+    },
+    {
+        stage: "03",
+        name: "Amazon S3",
+        subtitle: "Health snapshot",
+        description:
+            "A sanitised JSON health report is published to a private S3 location for application access.",
+        icon: HardDrive,
+        color: "text-cyan-400",
+        background: "bg-cyan-400/10",
+    },
+    {
+        stage: "04",
+        name: "CloudPulse API",
+        subtitle: "Secure retrieval",
+        description:
+            "The Next.js API retrieves the snapshot using dedicated, least-privilege AWS credentials.",
+        icon: ShieldCheck,
+        color: "text-emerald-400",
+        background: "bg-emerald-400/10",
     },
 ];
 
@@ -291,6 +339,116 @@ export default function AboutPage() {
                     </div>
                 </section>
 
+                {/* AUTOMATED CLOUD MONITORING */}
+                <section className="relative overflow-hidden rounded-3xl border border-purple-400/20 bg-gradient-to-br from-purple-950/20 via-slate-950 to-slate-950 p-6 sm:p-9">
+                    <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-purple-500/10 blur-3xl" />
+
+                    <div className="relative">
+                        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <p className="text-xs font-semibold tracking-[0.2em] text-purple-400">
+                                    SERVERLESS CLOUD ARCHITECTURE
+                                </p>
+                                <h2 className="mt-3 text-3xl font-bold text-white">
+                                    Automated cloud monitoring.
+                                </h2>
+                                <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
+                                    CloudPulse uses AWS serverless services to
+                                    automatically monitor Gold-layer dataset
+                                    availability and publish health information
+                                    for the dashboard.
+                                </p>
+                            </div>
+
+                            <div className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-xs font-semibold text-emerald-400">
+                                <Activity className="size-3.5" />
+                                Every 15 minutes
+                            </div>
+                        </div>
+
+                        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                            {monitoringStages.map((item, index) => {
+                                const Icon = item.icon;
+
+                                return (
+                                    <div key={item.stage} className="relative">
+                                        <div className="h-full rounded-2xl border border-white/10 bg-slate-900/70 p-5 transition hover:border-purple-400/30">
+                                            <div className="flex items-center justify-between">
+                                                <span className="text-xs font-bold tracking-widest text-slate-500">
+                                                    STEP {item.stage}
+                                                </span>
+                                                <div className={`flex size-10 items-center justify-center rounded-xl ${item.background} ${item.color}`}>
+                                                    <Icon className="size-5" />
+                                                </div>
+                                            </div>
+
+                                            <h3 className="mt-6 text-lg font-bold text-white">
+                                                {item.name}
+                                            </h3>
+
+                                            <p className={`mt-1 text-xs font-medium ${item.color}`}>
+                                                {item.subtitle}
+                                            </p>
+
+                                            <p className="mt-4 text-sm leading-6 text-slate-400">
+                                                {item.description}
+                                            </p>
+                                        </div>
+
+                                        {index !== 3 && (
+                                            <ArrowRight className="absolute -right-3 top-1/2 z-10 hidden size-6 -translate-y-1/2 text-purple-300/60 xl:block" />
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        <div className="mt-6 grid gap-4 md:grid-cols-2">
+                            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
+                                <div className="flex items-center gap-2 text-purple-400">
+                                    <Clock3 className="size-4" />
+                                    <h3 className="text-sm font-semibold">
+                                        Scheduled health checks
+                                    </h3>
+                                </div>
+                                <p className="mt-3 text-sm leading-6 text-slate-400">
+                                    Amazon EventBridge invokes the Lambda
+                                    function on a recurring 15-minute schedule,
+                                    removing the need for manual health checks.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
+                                <div className="flex items-center gap-2 text-emerald-400">
+                                    <ShieldCheck className="size-4" />
+                                    <h3 className="text-sm font-semibold">
+                                        Secure data access
+                                    </h3>
+                                </div>
+                                <p className="mt-3 text-sm leading-6 text-slate-400">
+                                    Private S3 storage and dedicated IAM
+                                    permissions keep the health snapshot
+                                    separate from the underlying Gold datasets.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="mt-6 flex items-start gap-3 rounded-xl border border-purple-400/10 bg-purple-400/5 p-4">
+                            <Activity className="mt-0.5 size-5 shrink-0 text-purple-400" />
+                            <p className="text-xs leading-6 text-slate-400 sm:text-sm">
+                                <span className="font-semibold text-slate-200">
+                                    Monitoring scope:
+                                </span>{" "}
+                                The health check verifies that the five Gold
+                                dataset objects are available in Amazon S3.
+                                It does not independently validate their
+                                contents, freshness, analytical accuracy or
+                                successful execution of the full data pipeline.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
                 {/* TECHNOLOGY */}
                 <section>
                     <div className="mb-7">
@@ -306,38 +464,42 @@ export default function AboutPage() {
                             CloudPulse brings together data engineering,
                             application development and AWS cloud technologies
                             to build an end-to-end transport analytics platform,
-                            covering data processing, cloud storage, serverless
-                            monitoring and interactive visualisation.
+                            covering data processing, cloud storage, scheduled
+                            automation, serverless monitoring and interactive
+                            visualisation.
                         </p>
                     </div>
 
+                
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
-                    {technologies.map((tech, index) => (
-                        <div
-                            key={tech.name}
-                            className={`group col-span-1 flex min-w-0 items-center gap-4 rounded-xl border border-white/10 bg-slate-900/50 p-4 transition hover:border-cyan-400/30 hover:bg-slate-900 sm:col-span-1 lg:col-span-2 ${
-                                index === 12
-                                    ? "lg:col-start-2"
-                                    : index === 13
-                                    ? "lg:col-start-4"
-                                    : ""
-                            }`}
-                        >
-                            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-400 transition group-hover:bg-cyan-400/15">
-                                <Code2 className="size-5" />
-                            </div>
+                        {technologies.map((tech, index) => (
+                            <div
+                                key={tech.name}
+                                className={`group col-span-1 flex min-w-0 items-center gap-4 rounded-xl border border-white/10 bg-slate-900/50 p-4 transition hover:border-cyan-400/30 hover:bg-slate-900 sm:col-span-1 lg:col-span-2 ${
+                                    index === 12
+                                        ? "lg:col-start-1"
+                                        : index === 13
+                                        ? "lg:col-start-3"
+                                        : index === 14
+                                        ? "lg:col-start-5"
+                                        : ""
+                                }`}
+                            >
+                                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-400 transition group-hover:bg-cyan-400/15">
+                                    <Code2 className="size-5" />
+                                </div>
 
-                            <div className="min-w-0">
-                                <p className="break-words text-sm font-semibold text-white">
-                                    {tech.name}
-                                </p>
-                                <p className="mt-0.5 text-xs text-slate-500">
-                                    {tech.category}
-                                </p>
+                                <div className="min-w-0">
+                                    <p className="break-words text-sm font-semibold text-white">
+                                        {tech.name}
+                                    </p>
+                                    <p className="mt-0.5 text-xs text-slate-500">
+                                        {tech.category}
+                                    </p>
+                                </div>
                             </div>
-                        </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
                 </section>
 
                 {/* DATA SOURCE */}
