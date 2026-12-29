@@ -14,6 +14,7 @@ import {
     ShieldCheck,
     Clock3,
     XCircle,
+    Timer,
 } from "lucide-react";
 
 import { AppShell } from "@/components/dashboard/app-shell";
@@ -30,7 +31,7 @@ type Dataset = {
 type HealthResult = {
     project: string;
     check_type: string;
-    bucket: string;
+    generated_at: string;
     total_datasets: number;
     available_datasets: number;
     missing_or_error: number;
@@ -120,7 +121,8 @@ export default function AWSHealthPage() {
 
         try {
             const response = await fetch("/api/aws-health", {
-                method: "POST",
+                method: "GET",
+                cache: "no-store",
             });
 
             const result = await response.json();
@@ -132,7 +134,7 @@ export default function AWSHealthPage() {
             }
 
             setHealth(result);
-            setLastChecked(new Date().toISOString());
+            setLastChecked(result.generated_at);
         } catch (err) {
             setError(
                 err instanceof Error
@@ -164,8 +166,8 @@ export default function AWSHealthPage() {
 
                         <p className="mt-2 max-w-2xl text-sm leading-6 text-[#94A3B8]">
                             Monitor the availability of CloudPulse analytical
-                            datasets stored in Amazon S3 through a serverless
-                            AWS Lambda health checker.
+                            datasets stored in Amazon S3 through an automated
+                            serverless monitoring pipeline.
                         </p>
                     </div>
 
@@ -178,7 +180,7 @@ export default function AWSHealthPage() {
                         <RefreshCw
                             className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
                         />
-                        {loading ? "Checking AWS..." : "Check Now"}
+                        {loading ? "Refreshing..." : "Refresh Status"}
                     </button>
                 </div>
 
@@ -221,24 +223,24 @@ export default function AWSHealthPage() {
                                 >
                                     {health
                                         ? health.overall_status
-                                        : "Not checked yet"}
+                                        : "Not loaded yet"}
                                 </h2>
                                 <p className="mt-1 text-xs text-[#94A3B8]">
                                     {health
                                         ? `${health.available_datasets} of ${health.total_datasets} datasets available`
-                                        : "Run a health check to retrieve the latest AWS status."}
+                                        : "Refresh to retrieve the latest health snapshot."}
                                 </p>
                             </div>
                         </div>
 
                         <div className="rounded-lg border border-white/5 bg-[#0B1729]/60 px-4 py-3">
                             <p className="text-[11px] uppercase tracking-wider text-[#64748B]">
-                                Last checked
+                                Last health check
                             </p>
                             <p className="mt-1 text-sm font-medium text-white">
                                 {lastChecked
                                     ? formatDate(lastChecked)
-                                    : "No check performed"}
+                                    : "No snapshot loaded"}
                             </p>
                         </div>
                     </div>
@@ -254,7 +256,7 @@ export default function AWSHealthPage() {
                             <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-300" />
                             <div>
                                 <p className="text-sm font-semibold text-red-300">
-                                    Health check failed
+                                    Unable to retrieve health status
                                 </p>
                                 <p className="mt-1 text-sm text-[#CBD5E1]">
                                     {error}
@@ -297,7 +299,7 @@ export default function AWSHealthPage() {
                     <SectionHeading
                         eyebrow="Storage analytics"
                         title="Gold layer storage insights"
-                        description="Compare the storage footprint of your five Gold Parquet datasets using the actual object sizes returned by AWS Lambda."
+                        description="Explore the storage footprint of your five Gold Parquet datasets using object metadata collected by the automated AWS health checker."
                     />
 
                     {health ? (
@@ -316,8 +318,8 @@ export default function AWSHealthPage() {
                                 Storage analytics not available yet
                             </p>
                             <p className="mt-1 text-xs text-[#94A3B8]">
-                                Run Check Now to load real S3 object sizes and
-                                generate both charts.
+                                Refresh status to load the latest S3 object sizes
+                                and generate both charts.
                             </p>
                         </div>
                     )}
@@ -328,7 +330,7 @@ export default function AWSHealthPage() {
                     <SectionHeading
                         eyebrow="S3 storage monitoring"
                         title="Gold dataset availability"
-                        description="Each health check invokes the Lambda function, which checks the availability and metadata of the five expected Parquet objects in Amazon S3."
+                        description="View the latest availability and metadata of the five expected Parquet objects in the private Amazon S3 Gold layer."
                     />
 
                     <div className="overflow-hidden rounded-xl border border-white/5 bg-[#172A43]">
@@ -340,7 +342,7 @@ export default function AWSHealthPage() {
                                         S3 Gold layer
                                     </h3>
                                     <p className="break-all text-xs text-[#94A3B8]">
-                                        {health?.bucket ?? "cloudpulse-data-lake-2026"}
+                                        cloudpulse-data-lake-2026
                                     </p>
                                 </div>
                             </div>
@@ -348,7 +350,7 @@ export default function AWSHealthPage() {
                             <span className="text-xs text-[#94A3B8]">
                                 {health
                                     ? `${health.datasets.length} results returned`
-                                    : "Waiting for health check"}
+                                    : "Waiting for health snapshot"}
                             </span>
                         </div>
 
@@ -359,7 +361,7 @@ export default function AWSHealthPage() {
                                     No health data retrieved yet
                                 </p>
                                 <p className="mt-1 text-xs text-[#94A3B8]">
-                                    Select Check Now to inspect the five S3 datasets.
+                                    Select Refresh Status to retrieve the latest snapshot.
                                 </p>
                             </div>
                         ) : (
@@ -427,29 +429,35 @@ export default function AWSHealthPage() {
                 <section className="space-y-5">
                     <SectionHeading
                         eyebrow="Monitoring architecture"
-                        title="How the health check works"
-                        description="A lightweight serverless monitoring flow connecting the CloudPulse application to its AWS storage layer."
+                        title="How the health monitoring works"
+                        description="An automated serverless monitoring pipeline publishes health reports to private S3 storage, while the CloudPulse application retrieves the latest snapshot through a read-only API."
                     />
 
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                         {[
                             {
-                                icon: Activity,
+                                icon: Timer,
                                 number: "01",
-                                title: "CloudPulse frontend",
-                                description: "A manual request is sent to the Next.js backend API route.",
+                                title: "Amazon EventBridge",
+                                description: "Triggers the scheduled health check automatically every 15 minutes.",
                             },
                             {
-                                icon: Cloud,
+                                icon: Activity,
                                 number: "02",
                                 title: "AWS Lambda",
-                                description: "The health checker executes using its restricted S3 read-only execution role.",
+                                description: "Checks the availability and metadata of five Gold Parquet objects using its restricted execution role.",
                             },
                             {
                                 icon: HardDrive,
                                 number: "03",
-                                title: "Amazon S3",
-                                description: "Five Gold Parquet objects are checked for availability and metadata.",
+                                title: "Private Amazon S3",
+                                description: "Stores the latest sanitised health report as health/health.json.",
+                            },
+                            {
+                                icon: Cloud,
+                                number: "04",
+                                title: "CloudPulse API",
+                                description: "Retrieves the latest snapshot through a read-only GET endpoint without invoking Lambda.",
                             },
                         ].map((step) => (
                             <div
@@ -494,6 +502,8 @@ export default function AWSHealthPage() {
                                 <li>• Object accessibility using Lambda permissions</li>
                                 <li>• File size and last-modified metadata</li>
                                 <li>• Overall dataset availability status</li>
+                                <li>• Automated checks every 15 minutes</li>
+                                <li>• Health snapshot publication to private S3</li>
                             </ul>
                         </div>
 
@@ -505,7 +515,8 @@ export default function AWSHealthPage() {
                                 <li>• Parquet file contents or schema validity</li>
                                 <li>• Data accuracy and freshness against source data</li>
                                 <li>• Real-time transport operations</li>
-                                <li>• Automated scheduled monitoring</li>
+                                <li>• Automated recovery or remediation</li>
+                                <li>• Actual pipeline execution success</li>
                             </ul>
                         </div>
                     </div>
@@ -515,11 +526,11 @@ export default function AWSHealthPage() {
                 <div className="border-t border-white/5 pt-5">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-xs leading-5 text-[#64748B]">
-                            CloudPulse AWS infrastructure monitoring · Amazon S3 · AWS Lambda
+                            CloudPulse infrastructure monitoring · Amazon S3 · AWS Lambda · EventBridge
                         </p>
                         <p className="flex items-center gap-2 text-xs text-[#64748B]">
                             <Clock3 className="h-3.5 w-3.5" />
-                            Manual checks only
+                            Scheduled checks every 15 minutes
                         </p>
                     </div>
                 </div>
@@ -528,4 +539,5 @@ export default function AWSHealthPage() {
         </AppShell>
     );
 }
+
 

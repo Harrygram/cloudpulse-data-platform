@@ -1,78 +1,62 @@
 
-import { InvokeCommand, LambdaClient } from "@aws-sdk/client-lambda";
+import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-// Local development only until proper authentication is implemented.
-export async function POST() {
-    if (process.env.NODE_ENV === "production") {
-        return NextResponse.json(
-        { error: "AWS health checks are disabled in production." },
-        { status: 403 }
-        );
-    }
+const BUCKET_NAME = "cloudpulse-data-lake-2026";
+const HEALTH_SNAPSHOT_KEY = "health/health.json";
 
+export async function GET() {
     const region = process.env.AWS_REGION;
-    const functionName = process.env.AWS_LAMBDA_FUNCTION_NAME;
+    const accessKeyId = process.env.AWS_ACCESS_KEY_ID;
+    const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY;
 
-    if (
-        !region ||
-        !functionName ||
-        !process.env.AWS_ACCESS_KEY_ID ||
-        !process.env.AWS_SECRET_ACCESS_KEY
-    ) {
+    if (!region || !accessKeyId || !secretAccessKey) {
         return NextResponse.json(
-        { error: "AWS configuration is incomplete." },
-        { status: 500 }
+            { error: "AWS configuration is incomplete." },
+            { status: 500 }
         );
     }
 
-    const client = new LambdaClient({ region });
+    const client = new S3Client({
+        region,
+        credentials: {
+            accessKeyId,
+            secretAccessKey,
+        },
+    });
 
     try {
         const response = await client.send(
-        new InvokeCommand({
-            FunctionName: functionName,
-            InvocationType: "RequestResponse",
-            Payload: new TextEncoder().encode(JSON.stringify({})),
-        })
+            new GetObjectCommand({
+                Bucket: BUCKET_NAME,
+                Key: HEALTH_SNAPSHOT_KEY,
+            })
         );
 
-        if (response.FunctionError) {
-        return NextResponse.json(
-            { error: "The AWS health checker encountered an error." },
-            { status: 502 }
-        );
+        if (!response.Body) {
+            return NextResponse.json(
+                { error: "Health snapshot is unavailable." },
+                { status: 503 }
+            );
         }
 
-        const rawPayload = response.Payload
-        ? new TextDecoder().decode(response.Payload)
-        : "";
+        const rawData = await response.Body.transformToString();
+        const healthReport = JSON.parse(rawData);
 
-        if (!rawPayload) {
-        return NextResponse.json(
-            { error: "The health checker returned an empty response." },
-            { status: 502 }
-        );
-        }
-
-        const result = JSON.parse(rawPayload);
-
-        const body =
-        typeof result.body === "string"
-            ? JSON.parse(result.body)
-            : result.body ?? result;
-
-        if (result.statusCode && result.statusCode >= 400) {
-        return NextResponse.json(body, { status: 502 });
-        }
-
-        return NextResponse.json(body);
+        return NextResponse.json(healthReport, {
+            headers: {
+                "Cache-Control": "no-store, max-age=0",
+            },
+        });
     } catch {
         return NextResponse.json(
-        { error: "Unable to contact the AWS health checker." },
-        { status: 502 }
+            { error: "Health status is temporarily unavailable." },
+            { status: 503 }
         );
+    } finally {
+        client.destroy();
     }
 }
