@@ -1,13 +1,12 @@
-
 # CloudPulse
 
 ### SEQ Public Transport Data Engineering & Analytics Platform
 
-CloudPulse is an end-to-end data engineering and analytics project built around South East Queensland (SEQ) public transport data. It transforms scheduled GTFS data into validated analytical datasets and presents service patterns, route performance and stop coverage through an interactive web dashboard.
+CloudPulse is an end-to-end data engineering and analytics platform built around South East Queensland (SEQ) public transport data. It transforms scheduled GTFS data into validated analytical datasets and presents service patterns, route performance and stop coverage through an interactive web dashboard.
 
-The project combines a Python-based data pipeline, analytical processing with DuckDB, Parquet data storage, a Next.js dashboard and AWS-based data availability monitoring.
+The platform combines a Python-based data pipeline, analytical processing with DuckDB, Parquet data storage, a Next.js dashboard and AWS-based cloud monitoring with automated serverless health checks.
 
-**Repository:** https://github.com/Harrygram/cloudpulse-data-platform
+**Repository:** [Harrygram/cloudpulse-data-platform](https://github.com/Harrygram/cloudpulse-data-platform)
 
 ---
 
@@ -23,7 +22,7 @@ The resulting datasets support analysis of:
 - Route peak service periods.
 - Route service consistency and variability.
 - Stop coverage and scheduled visits.
-- AWS-hosted Gold dataset availability.
+- Automated AWS Gold dataset availability monitoring.
 
 ## Key Results
 
@@ -41,28 +40,38 @@ The resulting datasets support analysis of:
 
 These figures represent the current processed dataset and may change when the source feed is refreshed.
 
----
-
 ## Architecture
+
+CloudPulse combines a layered data engineering pipeline with a separate AWS monitoring workflow.
+
+### Data Engineering Architecture
 
 ```mermaid
 flowchart TD
-    A["Translink SEQ GTFS Feed"] --> B["Python Ingestion"]
-    B --> C["Bronze Layer"]
-    C --> D["Silver Transformation"]
-    D --> E["Data Quality Validation"]
-    E --> F["Gold Transformation"]
-    F --> G["Gold Parquet Datasets"]
-    G --> H["Analytics and Dashboard Export"]
-    H --> I["Next.js Dashboard"]
+    A[Translink SEQ GTFS Feed] --> B[Raw Data Ingestion]
+    B --> C[Bronze Layer]
+    C --> D[Silver Layer]
+    D --> E[Gold Layer]
+    E --> F[Python Analytics]
+    F --> G[Dashboard Data Exports]
+    G --> H[Next.js Dashboard]
 
-    G --> J["Amazon S3"]
-    J --> K["AWS Lambda"]
-    K --> L["Next.js API Route"]
-    L --> M["AWS Health Dashboard"]
-
-    N["GitHub Actions"] --> O["Linting and Automated Tests"]
+    D --> I[Data Quality Validation]
+    I --> E
 ```
+
+### AWS Monitoring Architecture
+
+```mermaid
+flowchart TD
+    A[Amazon EventBridge<br/>Every 15 Minutes] --> B[AWS Lambda]
+    B --> C[Check Five Gold Datasets]
+    C --> D[Private Amazon S3<br/>Health Snapshot]
+    D --> E[Next.js API Route]
+    E --> F[CloudPulse AWS Health Dashboard]
+```
+
+The monitoring workflow periodically checks the availability of the expected Gold datasets and publishes a health snapshot to private S3 storage. The Next.js API retrieves the snapshot using restricted AWS credentials.
 
 ## Technology Stack
 
@@ -74,16 +83,18 @@ flowchart TD
 | Analytics | Plotly, Recharts |
 | Frontend | Next.js, React, Tailwind CSS |
 | Mapping | Leaflet, React Leaflet |
-| Cloud | Amazon S3, AWS Lambda, AWS IAM, Amazon CloudWatch |
+| Cloud storage | Amazon S3 |
+| Serverless computing | AWS Lambda |
+| Scheduled automation | Amazon EventBridge |
+| Cloud security | AWS IAM |
+| Monitoring and logging | Amazon CloudWatch |
 | AWS integration | AWS SDK for JavaScript v3 |
 | Testing | Pytest, Ruff |
 | CI/CD | GitHub Actions |
 
----
-
 ## Data Pipeline
 
-CloudPulse uses a layered data architecture.
+CloudPulse uses a layered data architecture to organise the processing of the source GTFS feed.
 
 ### 1. Bronze Layer
 
@@ -102,7 +113,7 @@ CloudPulse uses a layered data architecture.
 
 ### 3. Gold Layer
 
-Produces analytical datasets for downstream reporting:
+Produces five analytical datasets for downstream reporting:
 
 | Dataset | Purpose |
 |---|---|
@@ -118,11 +129,9 @@ Python analytics modules generate route, stop, hourly, peak-period, day-type and
 
 Dashboard data is exported for consumption by the Next.js frontend.
 
----
-
 ## Dashboard
 
-The CloudPulse dashboard provides interactive views of the processed public transport data.
+The CloudPulse dashboard provides interactive views of processed SEQ public transport data.
 
 Current sections include:
 
@@ -139,27 +148,40 @@ Current sections include:
 - Data pipeline
 - AWS health monitoring
 
----
-
 ## AWS Integration
 
-CloudPulse includes an AWS integration for monitoring the availability of its Gold analytical datasets.
+CloudPulse includes an automated AWS integration for monitoring the availability of its Gold analytical datasets.
 
-The current implementation uses:
+The monitoring architecture uses:
 
-- **Amazon S3:** Stores the five Gold Parquet datasets.
-- **AWS Lambda:** Checks the availability of the expected Gold objects.
-- **AWS IAM:** Applies restricted permissions for the Lambda execution role and local invocation.
-- **Amazon CloudWatch:** Provides Lambda execution logging.
-- **AWS SDK for JavaScript v3:** Connects the Next.js API route to Lambda.
+**Amazon EventBridge**
+- Runs the scheduled monitoring workflow every 15 minutes.
+- Automatically triggers the health-check Lambda function.
 
-The AWS health check reports dataset availability and object metadata.
+**AWS Lambda**
+- Checks the availability of five expected Gold Parquet objects.
+- Collects object metadata, including file size and last-modified timestamps.
+- Determines the overall dataset availability status.
+- Publishes a JSON health snapshot to S3.
 
-**Current scope:** This is a manually invoked availability check. It does not currently provide scheduled monitoring, automated data ingestion into S3 or production deployment.
+**Amazon S3**
+- Stores the five Gold analytical datasets.
+- Stores the health snapshot at `health/health.json`.
+- Keeps the health snapshot private.
 
-The AWS health API route is restricted to local development until authentication is implemented.
+**AWS IAM**
+- Applies restricted permissions to the Lambda execution role.
+- Uses a dedicated read-only IAM identity for the frontend API.
+- Limits the frontend identity to reading the specific health snapshot object.
 
----
+**Amazon CloudWatch**
+- Provides Lambda execution logs for monitoring and troubleshooting.
+
+**AWS SDK for JavaScript v3**
+- Allows the Next.js API route to retrieve the health snapshot from S3.
+- Keeps AWS credentials on the server side rather than exposing them to the browser.
+
+The monitoring workflow checks dataset object availability, not the full correctness or freshness of every dataset.
 
 ## Repository Structure
 
@@ -197,8 +219,6 @@ cloudpulse-data-platform/
 └── run_pipeline.py         # Main pipeline orchestration
 ```
 
----
-
 ## Getting Started
 
 ### Prerequisites
@@ -207,14 +227,14 @@ cloudpulse-data-platform/
 - Node.js and npm
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
-```bash
+```powershell
 git clone https://github.com/Harrygram/cloudpulse-data-platform.git
 cd cloudpulse-data-platform
 ```
 
-### 2. Set up the Python environment
+### 2. Set Up the Python Environment
 
 ```powershell
 python -m venv .venv
@@ -223,7 +243,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Obtain the GTFS dataset
+### 3. Obtain the GTFS Dataset
 
 Download the SEQ scheduled GTFS dataset from Translink:
 
@@ -235,7 +255,7 @@ Place the downloaded file at:
 data/raw/SEQ_SCH_GTFS.zip
 ```
 
-### 4. Run the data pipeline
+### 4. Run the Data Pipeline
 
 From the repository root:
 
@@ -245,7 +265,7 @@ python run_pipeline.py
 
 The pipeline executes the ingestion, transformation, validation, analytical and dashboard export stages.
 
-### 5. Start the frontend
+### 5. Start the Frontend
 
 Open another terminal:
 
@@ -257,15 +277,27 @@ npm run dev
 
 Open:
 
+```text
 http://localhost:3000
+```
 
-### 6. AWS health monitoring
+### 6. Configure AWS Health Monitoring
 
-The AWS health integration requires the appropriate AWS configuration and permissions.
+The AWS health integration requires appropriate AWS configuration and permissions.
 
-Do not commit AWS credentials or `.env.local` to the repository. Configure the required environment variables locally before using the AWS health functionality.
+Configure the following environment variables in the frontend's local `.env.local` file:
 
----
+```env
+AWS_REGION=ap-southeast-2
+AWS_ACCESS_KEY_ID=your_access_key
+AWS_SECRET_ACCESS_KEY=your_secret_key
+```
+
+Use the dedicated IAM identity with permission to retrieve the health snapshot.
+
+**Security:** Never commit AWS credentials, `.env.local` or other secret configuration files to the repository.
+
+The deployed monitoring workflow is triggered automatically by EventBridge. Local development can retrieve the published health snapshot through the Next.js API when valid AWS configuration is supplied.
 
 ## Testing and Code Quality
 
@@ -292,19 +324,15 @@ npx tsc --noEmit
 
 GitHub Actions runs the Python pipeline preparation, Ruff checks and automated tests on pushes and pull requests targeting the `main` branch.
 
----
-
 ## Data Source
 
 The project uses scheduled public transport data published through the Translink SEQ GTFS feed.
 
-Source: https://translink.com.au/
+**Source:** https://translink.com.au/
 
 GTFS provides structured information about public transport agencies, routes, trips, stops, service calendars and scheduled stop times.
 
 The analysis reflects scheduled service information rather than live vehicle positions or real-time arrival predictions.
-
----
 
 ## Current Scope and Limitations
 
@@ -312,18 +340,24 @@ The analysis reflects scheduled service information rather than live vehicle pos
 - Analytical results depend on the downloaded GTFS feed.
 - Does not currently model actual vehicle arrival performance.
 - AWS monitoring checks Gold object availability rather than validating the full contents of every Parquet dataset.
-- AWS health API access is restricted to local development pending authentication.
-- AWS checks are manually invoked rather than scheduled.
-
----
+- Health snapshot retrieval requires server-side AWS credentials.
+- Automated monitoring runs every 15 minutes; it does not automatically refresh the underlying GTFS source data.
 
 ## Project Status
 
-CloudPulse has an operational local data pipeline, analytical dashboard and AWS Gold dataset availability integration.
+CloudPulse currently includes:
 
-Current development focus: documentation, testing evidence and portfolio presentation.
+- An operational local data engineering pipeline.
+- Bronze, Silver and Gold analytical data layers.
+- Five Gold analytical datasets.
+- An interactive Next.js analytics dashboard.
+- AWS-based Gold dataset availability monitoring.
+- Automated EventBridge scheduling and Lambda execution.
+- Private S3 health snapshot storage.
+- A server-side API integration for dashboard health reporting.
+- GitHub Actions CI checks.
 
----
+**Current development focus:** Documentation, testing evidence and portfolio presentation.
 
 ## Author
 
