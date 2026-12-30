@@ -1,10 +1,12 @@
 
+
 "use client";
 
 import { useState } from "react";
 import {
     Activity,
     AlertCircle,
+    BookOpen,
     CheckCircle2,
     Cloud,
     Database,
@@ -425,6 +427,106 @@ export default function AWSHealthPage() {
                     </div>
                 </section>
 
+                {/* AWS Glue Data Catalog */}
+                <section className="space-y-5">
+                    <SectionHeading
+                        eyebrow="Metadata management"
+                        title="AWS Glue Data Catalog"
+                        description="CloudPulse uses AWS Glue Data Catalog to organise and maintain metadata for its five Gold analytical datasets stored in Amazon S3."
+                    />
+
+                    <div className="rounded-xl border border-white/5 bg-[#172A43] p-5 sm:p-6">
+                        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                            <div className="flex items-start gap-4">
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-400/10">
+                                    <BookOpen className="h-6 w-6 text-amber-300" />
+                                </div>
+
+                                <div>
+                                    <h3 className="text-lg font-semibold text-white">
+                                        Centralised analytical metadata
+                                    </h3>
+                                    <p className="mt-2 max-w-2xl text-sm leading-6 text-[#94A3B8]">
+                                        The Glue Data Catalog provides a central
+                                        metadata layer for CloudPulse Gold
+                                        datasets. It records their table
+                                        definitions, schemas and corresponding
+                                        Amazon S3 locations.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="rounded-lg border border-amber-400/10 bg-amber-400/5 px-4 py-3 lg:min-w-[220px]">
+                                <p className="text-[11px] uppercase tracking-wider text-amber-300">
+                                    Glue database
+                                </p>
+                                <p className="mt-2 break-all font-mono text-sm font-semibold text-white">
+                                    cloudpulse_analytics
+                                </p>
+                                <p className="mt-1 text-xs text-[#94A3B8]">
+                                    5 Gold catalogue tables
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            <div className="rounded-lg border border-white/5 bg-[#0B1729]/60 p-4">
+                                <HardDrive className="h-5 w-5 text-sky-300" />
+                                <h4 className="mt-3 text-sm font-semibold text-white">
+                                    Amazon S3
+                                </h4>
+                                <p className="mt-2 text-xs leading-5 text-[#94A3B8]">
+                                    Stores the actual Gold Parquet files in the
+                                    CloudPulse data lake.
+                                </p>
+                            </div>
+
+                            <div className="rounded-lg border border-white/5 bg-[#0B1729]/60 p-4">
+                                <Database className="h-5 w-5 text-amber-300" />
+                                <h4 className="mt-3 text-sm font-semibold text-white">
+                                    Glue Data Catalog
+                                </h4>
+                                <p className="mt-2 text-xs leading-5 text-[#94A3B8]">
+                                    Maintains table definitions, schema
+                                    metadata and S3 storage locations.
+                                </p>
+                            </div>
+
+                            <div className="rounded-lg border border-white/5 bg-[#0B1729]/60 p-4">
+                                <Activity className="h-5 w-5 text-emerald-300" />
+                                <h4 className="mt-3 text-sm font-semibold text-white">
+                                    Five Gold tables
+                                </h4>
+                                <p className="mt-2 text-xs leading-5 text-[#94A3B8]">
+                                    Provides a structured catalogue of the
+                                    analytical datasets produced by the
+                                    CloudPulse pipeline.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="mt-5 rounded-lg border border-sky-400/10 bg-sky-400/5 p-4">
+                            <div className="flex items-start gap-3">
+                                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sky-300" />
+                                <div>
+                                    <p className="text-sm font-semibold text-sky-200">
+                                        Separate from infrastructure health monitoring
+                                    </p>
+                                    <p className="mt-1 text-xs leading-5 text-[#94A3B8]">
+                                        AWS Glue manages analytical metadata,
+                                        while the Lambda health checker
+                                        independently verifies the availability
+                                        and object metadata of the underlying
+                                        Parquet files in S3. The current health
+                                        checker does not query Glue or validate
+                                        catalogue metadata.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 {/* Architecture */}
                 <section className="space-y-5">
                     <SectionHeading
@@ -517,6 +619,7 @@ export default function AWSHealthPage() {
                                 <li>• Real-time transport operations</li>
                                 <li>• Automated recovery or remediation</li>
                                 <li>• Actual pipeline execution success</li>
+                                <li>• Glue Data Catalog metadata or table validity</li>
                             </ul>
                         </div>
                     </div>
@@ -526,7 +629,7 @@ export default function AWSHealthPage() {
                 <div className="border-t border-white/5 pt-5">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-xs leading-5 text-[#64748B]">
-                            CloudPulse infrastructure monitoring · Amazon S3 · AWS Lambda · EventBridge
+                            CloudPulse infrastructure monitoring · Amazon S3 · AWS Glue · AWS Lambda · EventBridge
                         </p>
                         <p className="flex items-center gap-2 text-xs text-[#64748B]">
                             <Clock3 className="h-3.5 w-3.5" />
@@ -539,5 +642,3 @@ export default function AWSHealthPage() {
         </AppShell>
     );
 }
-
-

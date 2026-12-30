@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -21,6 +20,7 @@ import {
     Server,
     ShieldCheck,
     HardDrive,
+    BookOpen,
 } from "lucide-react";
 
 const capabilities = [
@@ -61,6 +61,7 @@ const technologies = [
     { name: "Tailwind CSS", category: "Styling" },
     { name: "Recharts", category: "Visualisation" },
     { name: "Amazon S3", category: "Cloud Storage" },
+    { name: "AWS Glue Data Catalog", category: "Metadata Management" },
     { name: "AWS Lambda", category: "Serverless Computing" },
     { name: "Amazon EventBridge", category: "Scheduled Automation" },
     { name: "AWS IAM", category: "Access Management" },
@@ -339,6 +340,102 @@ export default function AboutPage() {
                     </div>
                 </section>
 
+                {/* AWS GLUE DATA CATALOG */}
+                <section className="relative overflow-hidden rounded-3xl border border-amber-400/20 bg-gradient-to-br from-amber-950/20 via-slate-950 to-slate-950 p-6 sm:p-9">
+                    <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-amber-500/10 blur-3xl" />
+
+                    <div className="relative">
+                        <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
+                            <div>
+                                <p className="text-xs font-semibold tracking-[0.2em] text-amber-400">
+                                    DATA CATALOGUE
+                                </p>
+                                <h2 className="mt-3 text-3xl font-bold text-white">
+                                    Organising analytical data with AWS Glue.
+                                </h2>
+                                <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
+                                    CloudPulse uses AWS Glue Data Catalog to
+                                    centrally organise metadata for its five
+                                    Gold-layer analytical datasets, making
+                                    their table definitions, schemas and
+                                    Amazon S3 storage locations easier to
+                                    discover and manage.
+                                </p>
+                            </div>
+
+                            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/10 text-amber-400">
+                                <BookOpen className="size-6" />
+                            </div>
+                        </div>
+
+                        <div className="grid gap-4 md:grid-cols-3">
+                            <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-5">
+                                <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-amber-400/10 text-amber-400">
+                                    <Database className="size-5" />
+                                </div>
+                                <p className="text-xs font-medium text-slate-500">
+                                    GLUE DATABASE
+                                </p>
+                                <h3 className="mt-2 break-all text-lg font-bold text-white">
+                                    cloudpulse_analytics
+                                </h3>
+                                <p className="mt-2 text-sm leading-6 text-slate-400">
+                                    A central database namespace for the
+                                    Gold-layer catalogue tables.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-5">
+                                <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-400">
+                                    <Layers3 className="size-5" />
+                                </div>
+                                <p className="text-xs font-medium text-slate-500">
+                                    CATALOGUE TABLES
+                                </p>
+                                <h3 className="mt-2 text-lg font-bold text-white">
+                                    5 Gold tables
+                                </h3>
+                                <p className="mt-2 text-sm leading-6 text-slate-400">
+                                    Table definitions describe the five
+                                    analytical Parquet datasets produced
+                                    by the pipeline.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-5">
+                                <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-400">
+                                    <HardDrive className="size-5" />
+                                </div>
+                                <p className="text-xs font-medium text-slate-500">
+                                    UNDERLYING STORAGE
+                                </p>
+                                <h3 className="mt-2 text-lg font-bold text-white">
+                                    Amazon S3
+                                </h3>
+                                <p className="mt-2 text-sm leading-6 text-slate-400">
+                                    The actual Parquet files remain stored
+                                    in the CloudPulse data lake on S3.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="mt-6 flex items-start gap-3 rounded-xl border border-amber-400/10 bg-amber-400/5 p-4">
+                            <BookOpen className="mt-0.5 size-5 shrink-0 text-amber-400" />
+                            <p className="text-xs leading-6 text-slate-400 sm:text-sm">
+                                <span className="font-semibold text-slate-200">
+                                    Catalogue versus storage:
+                                </span>{" "}
+                                Amazon S3 stores the Parquet data, while
+                                AWS Glue Data Catalog stores the metadata
+                                that describes the tables and where their
+                                data is located. Glue supports data discovery
+                                and organisation; it does not replace S3 or
+                                perform the pipeline transformations.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
                 {/* AUTOMATED CLOUD MONITORING */}
                 <section className="relative overflow-hidden rounded-3xl border border-purple-400/20 bg-gradient-to-br from-purple-950/20 via-slate-950 to-slate-950 p-6 sm:p-9">
                     <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-purple-500/10 blur-3xl" />
@@ -470,7 +567,6 @@ export default function AboutPage() {
                         </p>
                     </div>
 
-                
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
                         {technologies.map((tech, index) => (
                             <div
@@ -479,10 +575,12 @@ export default function AboutPage() {
                                     index === 12
                                         ? "lg:col-start-1"
                                         : index === 13
-                                        ? "lg:col-start-3"
-                                        : index === 14
-                                        ? "lg:col-start-5"
-                                        : ""
+                                          ? "lg:col-start-3"
+                                          : index === 14
+                                            ? "lg:col-start-5"
+                                            : index === 15
+                                              ? "lg:col-start-3"
+                                              : ""
                                 }`}
                             >
                                 <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-400 transition group-hover:bg-cyan-400/15">
