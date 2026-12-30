@@ -468,4 +468,3 @@ CloudPulse currently includes:
 Developed as a data engineering and cloud analytics portfolio project.
 
 **GitHub:** https://github.com/Harrygram
-**Vercel:** https://cloudpulse-data-platform.vercel.app/aws-health
